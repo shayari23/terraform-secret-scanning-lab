@@ -1,7 +1,13 @@
 
 import sqlite3
+from flask import Flask, request
 
-def get_user(username):
+app = Flask(__name__)
+
+@app.route("/user")
+def get_user():
+    username = request.args.get("username")
+
     connection = sqlite3.connect("users.db")
     cursor = connection.cursor()
 
@@ -12,4 +18,4 @@ def get_user(username):
     result = cursor.fetchall()
     connection.close()
 
-    return result
+    return str(result)
