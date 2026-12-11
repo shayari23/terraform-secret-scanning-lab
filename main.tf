@@ -1,6 +1,21 @@
-# GitHub Push Protection Testing
 
-variable "database_url" {
-  description = "Dummy database connection string for security testing"
-  default     = "postgresql://demo_user:DummyPassword123@localhost:5432/demo_db"
+# Terraform Secret Scanning and Dependabot Lab
+
+terraform {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 4.0"
+    }
+  }
+}
+
+variable "environment" {
+  description = "Deployment environment"
+  type        = string
+  default     = "development"
+}
+
+output "environment_name" {
+  value = var.environment
 }
